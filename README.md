@@ -1,6 +1,6 @@
 # Stroop Reaction Time Experiment
 
-This project simulates and analyzes a classic **Stroop cognitive psychology experiment** 
+This project runs, simulates, and analyzes a classic **Stroop cognitive psychology experiment** 
 using Python.
 
 The Stroop effect demonstrates how **conflicting visual input slows reaction time**. 
@@ -12,6 +12,7 @@ Read more about the Stroop effect *[here](https://www.apa.org/research-practice/
 
 ### This project includes tools to:
 
+- Run a full-screen visual Stroop experiment
 - Generate Stroop trials
 - Record participant responses
 - Simulate experimental data
@@ -32,7 +33,6 @@ The participant must respond with the **display color**, not the word.
 
 **Color:** red
 
-
 ### Incongruent
 
 **WORD:** RED
@@ -45,30 +45,46 @@ Reaction times for incongruent trials are typically **longer** due to cognitive 
 
 ## Running/Simulating the Experiment
 
-### In run_experiment.py, you can:
+There are three ways to use this project. Run all of the commands from the main project folder.
 
-### Run a manual experiment with user input:
+### 1. Visual experiment
 
-Each word is printed in color in the terminal, and the participant types the color they see, not the word.
-
-To run the manual version, uncomment `run_experiment(50)` at the bottom of `run_experiment.py` and comment out `simulate_experiment(40, 20)`.
-
-```python
-run_experiment(50)
 ```
+python run_visual_experiment.py
+```
+
+Words appear on a full screen in color, and the participant presses **R**, **B**, **G**, or **Y** 
+for the color they see. Press **Esc** to quit early without saving.
+
+- 8 practice trials, which aren't saved
+- 48 real trials, half congruent and half incongruent, in a random order
+- Average reaction times and the Stroop effect are shown at the end, using correct answers only
+
+This version uses `tkinter`, which comes with most Python installations.
+
+**Results are saved to:** 'results/visual_stroop_results.json'
+
+### 2. Manual experiment in the terminal
+
+Each word is printed in color in the terminal, and the participant types the color they see, not the word. 
+Reaction times include the time it takes to type, so the visual experiment is more accurate.
+
+To run the manual version, uncomment `run_experiment(50)` at the bottom of `run_experiment.py` 
+and comment out `simulate_experiment(40, 20)`. Then run:
+
+```
+python run_experiment.py
+```
+
 **Results are saved to:** 'results/manual_entry_stroop_results.json'
 
-### OR
+### 3. Automated experiment with simulated data
 
-### Run an automated experiment with randomized data:
+`run_experiment.py` runs this version by default:
 
 ```python
 simulate_experiment(40, 20)
 ```
-
-**Results are saved to:** 'results/automated_entry_stroop_results.json'
-
-### Example output:
 
 40 participants × 20 trials = 800 trials
 
@@ -76,20 +92,32 @@ Participants are automatically generated:
 
 P01 P02 P03 ... P40
 
+The reaction times are randomly generated, and incongruent trials are set to be slower. This data is 
+for testing the project and isn't evidence of the Stroop effect.
+
+**Results are saved to:** 'results/automated_entry_stroop_results.json'
+
 ---
 
 ## Testing
 
-This project uses **pytest**.
+This project uses **pytest**. To install it and run the tests:
+
+```
+pip install -r requirements.txt
+python -m pytest
+```
 
 ---
 
 ## Concepts
+
 This project combines **computer science** and **cognitive psychology** concepts, including:
 
 - Experimental design
 - Behavioral data collection
 - Reaction time analysis
+- Graphical user interfaces (tkinter)
 - Automated testing (pytest)
 - JSON data storage
 - Simulation of experimental datasets
