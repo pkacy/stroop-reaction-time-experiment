@@ -49,6 +49,10 @@ Reaction times for incongruent trials are typically **longer** due to cognitive 
 
 ### Run a manual experiment with user input:
 
+Each word is printed in color in the terminal, and the participant types the color they see, not the word.
+
+To run the manual version, uncomment `run_experiment(50)` at the bottom of `run_experiment.py` and comment out `simulate_experiment(40, 20)`.
+
 ```python
 run_experiment(50)
 ```
@@ -94,14 +98,9 @@ This project combines **computer science** and **cognitive psychology** concepts
 
 ## Improvements
 
-Some possible improvements are:
-- **Visual stimulus presented using a GUI or colors**
-  - The Stroop effect is based on color interference during each trial. 
-  Right now, my code does not show different colors for each trial. My
-  code could be improved by adding some sort of color effect so that
-  the colors show up correctly during each trial.
+One possible improvement is:
 - **Reaction time distribution graphs**
-  - Another improvement would be presenting the data with graphs.
+  - The data could be presented with graphs.
   Reaction time distributions could be plotted on a bar chart or histogram 
   to show the differences between congruent and incongruent trials and 
   help visualize the experiment results more clearly.
