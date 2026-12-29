@@ -23,7 +23,8 @@ def run_experiment(num_trials):
         condition = trial["condition"]
 
         print("Trial " + str(trial_num + 1) + ":")
-        print("Word: " + word.upper())
+        codes = {"red": "\033[91m", "blue": "\033[94m", "green": "\033[92m", "yellow": "\033[93m"}
+        print("Word: " + codes[color] + word.upper() + "\033[0m")
 
         start = time.time()
 
