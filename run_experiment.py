@@ -84,6 +84,6 @@ def simulate_experiment(num_participants, trials_per_participant):
     print("Total trials:", len(results))
 
 
-if __name__ == "__main__":
+if __name__ == "__main__": # run only one of the following lines below at a time
     # run_experiment(50)     # manual data entry
-    # simulate_experiment(40, 20)     # automated dataset
+    simulate_experiment(40, 20)     # automated dataset
