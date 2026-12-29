@@ -28,7 +28,7 @@ def run_experiment(num_trials):
         start = time.time()
 
         response = input("Color: ").strip()
-        response.lower()
+        response = response.lower()
 
         reaction_time = round(time.time() - start, 2)
 
@@ -46,11 +46,7 @@ def simulate_experiment(num_participants, trials_per_participant):
 
     import json, random
 
-    try:
-        with open(automated_entry_result_file, "r") as f:
-            results = json.load(f)
-    except FileNotFoundError:
-        results = []
+    results = []
 
     for i in range(num_participants):
         num = i + 1
